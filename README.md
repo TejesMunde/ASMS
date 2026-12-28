@@ -1,13 +1,16 @@
 # ASMS — Assignment Server Management System
 
-**Version 2.0.0 "Genesis"** · Ubuntu 20.04+ / Debian 11+ · Bash + C · No web UI, SSH only
+**Version 2.0.0 "Genesis"** · Ubuntu 20.04+ / Debian 11+ · Bash + C + Python · SSH for students, read-only web view for faculty
 
 ASMS turns a Linux box into a university assignment submission server. Students
 get isolated accounts with a writable working area; their submitted work is
 copied into a server-side archive they cannot alter, and shown back to them
 through a read-only mount. Faculty can read every submission but modify none
-of them. No student can reach another student's work by any path. There is no
-web dashboard — every interaction is a terminal command over SSH.
+of them. No student can reach another student's work by any path.
+
+Students work entirely from a terminal over SSH. Faculty can use the terminal
+tools too, or open the read-only web page at `https://<server>:8443/` to
+browse and download submissions — nothing on the page can change anything.
 
 ---
 
@@ -54,6 +57,10 @@ The menu walks you through it, but in order, a first run is:
 
 Everything after that is `sudo assignment-admin` (it's installed to
 `/usr/local/sbin` too, so it's on `PATH`).
+
+The installer also sets up the read-only faculty web page on port 8443. If a
+firewall is running, open it with `ufw allow 8443/tcp`; see
+[Faculty web page: viewing submissions](#faculty-web-page-viewing-submissions).
 
 ---
 
@@ -526,6 +533,7 @@ Key values:
 |---|---|
 | `STUDENT_GROUP` / `FACULTY_GROUP` | Linux groups (`students`, `faculty`) |
 | `SUBMISSION_ROOT` | Authoritative archive root (`/srv/submissions`) |
+| `WEB_PORT` | HTTPS port for the faculty web page (default `8443`) |
 | `PROTECTED_ACCOUNTS` | Accounts removal/reset modules must always refuse to touch |
 | `MAX_SUBMISSION_BYTES` / `MAX_SUBMISSION_FILES` | Per-`submit`-call limits |
 | `MAX_STUDENT_ARCHIVE_BYTES` / `SUBMISSION_MIN_FREE_BYTES` | Aggregate limits, see [Storage limits](#storage-limits) |
@@ -686,9 +694,9 @@ Full walkthroughs with real captured terminal output live in [`docs/`](docs/):
 
 - [`docs/student_guide.md`](docs/student_guide.md) — logging in, writing and
   submitting assignments, viewing past submissions, common errors
-- [`docs/faculty_guide.md`](docs/faculty_guide.md) — accessing submissions,
-  verifying integrity, checking whole-class submission status with
-  `assignment-check`, common errors
+- [`docs/faculty_guide.md`](docs/faculty_guide.md) — using the browser page,
+  accessing submissions over SSH, verifying integrity, checking whole-class
+  submission status with `assignment-check`, common errors
 
 ---
 
